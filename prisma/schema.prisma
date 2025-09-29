@@ -1,0 +1,34 @@
+datasource db {
+    provider = "mongodb"
+    url      = env("DATABASE_URL")
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+model Category {
+    id      String   @id @default(auto()) @map("_id") @db.ObjectId
+    name    String
+    icon    String?
+    courses Course[]
+}
+
+model Course {
+    id            String   @id @default(auto()) @map("_id") @db.ObjectId
+    title         String
+    instructor    String
+    rating        Float
+    students      Int
+    duration      String
+    price         Float
+    originalPrice Float
+    categoryId    String   @db.ObjectId
+    category      Category @relation(fields: [categoryId], references: [id])
+    level         String
+    image         String
+    language      String
+    description   String
+    lesson        Int
+    lastUpdated   DateTime
+}
